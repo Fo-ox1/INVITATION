@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Приглашение | Brawl Stars Вечер</title>
+    
+    <!-- Подключаем красивые шрифты -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f8f5ff 0%, #f0ebff 100%);
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+            font-family: 'Inter', sans-serif;
+            font-weight: 400;
+            line-height: 1.6;
+        }
+
+        .invitation-card {
+            width: 100%;
+            max-width: 700px;
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 20px 60px rgba(138, 43, 226, 0.08);
+            overflow: hidden;
+            position: relative;
+            border: 1px solid rgba(138, 43, 226, 0.1);
+        }
+
+        /* Декоративный элемент в углу */
+        .corner-decoration {
+            position: absolute;
+            width: 120px;
+            height: 120px;
+            top: -10px;
+            right: -10px;
+            background: linear-gradient(135deg, #8a2be2, #da70d6);
+            border-radius: 0 0 0 100%;
+            opacity: 0.1;
+        }
+
+        .header {
+            padding: 50px 60px 30px;
+            text-align: center;
+            position: relative;
+            border-bottom: 1px solid rgba(138, 43, 226, 0.08);
+        }
+
+        .title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3.2rem;
+            font-weight: 600;
+            color: #2c0047;
+            letter-spacing: -0.5px;
+            margin-bottom: 10px;
+            line-height: 1.2;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: #8a2be2;
+            font-weight: 500;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-top: 15px;
+        }
+
+        .content {
+            padding: 40px 60px;
+        }
+
+        .intro-text {
+            font-size: 1.4rem;
+            color: #444;
+            font-weight: 300;
+            margin-bottom: 40px;
+            text-align: center;
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 400;
+        }
+
+        .highlight {
+            color: #8a2be2;
+            font-weight: 500;
+        }
+
+        .details-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .detail-card {
+            background: #fcfaff;
+            border-radius: 16px;
+            padding: 25px;
+            text-align: center;
+            border: 1px solid rgba(138, 43, 226, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .detail-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(138, 43, 226, 0.1);
+        }
+
+        .detail-icon {
+            font-size: 2.2rem;
+            color: #8a2be2;
+            margin-bottom: 15px;
+            opacity: 0.8;
+        }
+
+        .detail-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.4rem;
+            color: #2c0047;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .detail-value {
+            font-size: 1.2rem;
+            color: #666;
+            font-weight: 400;
+        }
+
+        .cta-section {
+            text-align: center;
+            margin: 50px 0 30px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(138, 43, 226, 0.08);
+        }
+
+        .cta-question {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            color: #2c0047;
+            margin-bottom: 25px;
+            font-weight: 600;
+        }
+
+        .response-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .response-btn {
+            padding: 16px 40px;
+            font-size: 1.1rem;
+            font-weight: 500;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Inter', sans-serif;
+            letter-spacing: 0.5px;
+        }
+
+        .response-btn.yes {
+            background: linear-gradient(135deg, #8a2be2, #da70d6);
+            color: white;
+            box-shadow: 0 5px 15px rgba(138, 43, 226, 0.3);
+        }
+
+        .response-btn.yes:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(138, 43, 226, 0.4);
+        }
+
+        .response-btn.always {
+            background: white;
+            color: #8a2be2;
+            border: 1px solid #8a2be2;
+        }
+
+        .response-btn.always:hover {
+            background: #fcfaff;
+            transform: translateY(-3px);
+        }
+
+        .love-note {
+            font-style: italic;
+            color: #666;
+            text-align: center;
+            margin: 40px 0 30px;
+            font-size: 1.2rem;
+            padding: 20px;
+            border-radius: 12px;
+            background: #fcfaff;
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 400;
+        }
+
+        .signature {
+            text-align: right;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(138, 43, 226, 0.08);
+        }
+
+        .signature-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            color: #2c0047;
+            font-weight: 600;
+        }
+
+        .signature-role {
+            color: #8a2be2;
+            font-size: 1rem;
+            margin-top: 5px;
+            letter-spacing: 1px;
+        }
+
+        .heart-decoration {
+            text-align: center;
+            margin: 30px 0;
+            color: #da70d6;
+            font-size: 1.8rem;
+            letter-spacing: 10px;
+            opacity: 0.7;
+        }
+
+        /* Анимации */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .invitation-card {
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        /* Мобильная адаптация */
+        @media (max-width: 768px) {
+            body {
+                padding: 20px;
+            }
+            
+            .header, .content {
+                padding: 30px 25px;
+            }
+            
+            .title {
+                font-size: 2.5rem;
+            }
+            
+            .intro-text {
+                font-size: 1.2rem;
+            }
+            
+            .details-container {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .response-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .response-btn {
+                width: 100%;
+                max-width: 280px;
+            }
+            
+            .cta-question {
+                font-size: 1.7rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .title {
+                font-size: 2rem;
+            }
+            
+            .subtitle {
+                font-size: 0.9rem;
+                letter-spacing: 2px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="invitation-card">
+        <div class="corner-decoration"></div>
+        
+        <div class="header">
+            <h1 class="title">Приглашение</h1>
+            <div class="subtitle">Для моей напарницы</div>
+        </div>
+        
+        <div class="content">
+            <p class="intro-text">
+                Моя любимая девочка, напарница и любовь, нас с тобой ждёт срочное дело, а именно 
+                <span class="highlight">разнести всех оппонентов сегодня в Бравл старсе</span> 🥰
+            </p>
+            
+            <p style="text-align: center; color: #666; margin-bottom: 40px; font-size: 1.1rem;">
+                Я думаю, что эта идея лучше всего, что может быть перед сном и отличный повод провести время вместе, 
+                завоевать кучу кубков и закошмарить всех на сервере)
+            </p>
+            
+            <div class="details-container">
+                <div class="detail-card">
+                    <div class="detail-icon">
+                        <i class="far fa-clock"></i>
+                    </div>
+                    <div class="detail-title">Время</div>
+                    <div class="detail-value">22:00</div>
+                </div>
+                
+                <div class="detail-card">
+                    <div class="detail-icon">
+                        <i class="fas fa-gamepad"></i>
+                    </div>
+                    <div class="detail-title">Место</div>
+                    <div class="detail-value">Discord</div>
+                </div>
+                
+                <div class="detail-card">
+                    <div class="detail-icon">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <div class="detail-title">Настрой</div>
+                    <div class="detail-value">Только на победу</div>
+                </div>
+            </div>
+            
+            <div class="cta-section">
+                <h2 class="cta-question">Ну что, ты в деле?</h2>
+                <p style="color: #666; margin-bottom: 20px; font-size: 1.1rem;">
+                    Если да, то буду ждать твой ответ в TG и с нетерпением ждать тебя!
+                </p>
+                
+                <div class="response-buttons">
+                    <button class="response-btn yes" onclick="respond('yes')">
+                        <i class="fas fa-heart"></i> Да, я в деле!
+                    </button>
+                    <button class="response-btn always" onclick="respond('always')">
+                        <i class="fas fa-star"></i> Конечно, всегда готова!
+                    </button>
+                </div>
+            </div>
+            
+            <div class="heart-decoration">
+                ❤️ • 💋 • 💘
+            </div>
+            
+            <div class="love-note">
+                А я убежал готовиться, целую и очень сильно тебя люблю ❤️
+            </div>
+            
+            <div class="signature">
+                <div class="signature-name">С любовью</div>
+                <div class="signature-role">Твой любимый напарник</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function respond(answer) {
+            let message = "";
+            
+            if (answer === 'yes') {
+                message = "Да, я в деле! Уже готовлюсь к нашей игровой сессии в 22:00 ❤️";
+            } else {
+                message = "Конечно, всегда готова играть с тобой! Жди меня в Discord 💘";
+            }
+            
+            // Показываем элегантное уведомление
+            showNotification(message);
+            
+            // Добавляем тонкую анимацию кнопки
+            const button = event.currentTarget;
+            button.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+                button.style.transform = '';
+            }, 200);
+            
+            // Создаем эффект легких сердечек
+            createFloatingHearts();
+        }
+        
+        function showNotification(message) {
+            // Создаем элемент уведомления
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 30px;
+                right: 30px;
+                background: white;
+                color: #2c0047;
+                padding: 20px 30px;
+                border-radius: 12px;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+                border-left: 4px solid #8a2be2;
+                z-index: 1000;
+                font-family: 'Inter', sans-serif;
+                max-width: 400px;
+                animation: slideIn 0.5s ease-out;
+                border: 1px solid rgba(138, 43, 226, 0.1);
+            `;
+            
+            // Добавляем стиль для анимации
+            const style = document.createElement('style');
+            style.innerHTML = `
+                @keyframes slideIn {
+                    from { transform: translateX(100%); opacity: 0; }
+                    to { transform: translateX(0); opacity: 1; }
+                }
+                @keyframes slideOut {
+                    from { transform: translateX(0); opacity: 1; }
+                    to { transform: translateX(100%); opacity: 0; }
+                }
+            `;
+            document.head.appendChild(style);
+            
+            notification.innerHTML = `
+                <div style="font-weight: 500; margin-bottom: 8px; color: #8a2be2;">
+                    <i class="fas fa-paper-plane"></i> Ответ отправлен
+                </div>
+                <div>${message}</div>
+                <div style="margin-top: 10px; font-size: 0.9rem; color: #888;">
+                    Скопируй и отправь мне в Telegram
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Удаляем уведомление через 5 секунд
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.5s ease-out forwards';
+                setTimeout(() => {
+                    notification.remove();
+                    style.remove();
+                }, 500);
+            }, 5000);
+        }
+        
+        function createFloatingHearts() {
+            const hearts = ['❤️', '💜', '💖', '💘'];
+            
+            for (let i = 0; i < 5; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+                    heart.style.cssText = `
+                        position: fixed;
+                        top: 80%;
+                        left: ${10 + Math.random() * 80}%;
+                        font-size: ${20 + Math.random() * 15}px;
+                        z-index: 999;
+                        pointer-events: none;
+                        opacity: 0.9;
+                        animation: floatUp ${2 + Math.random() * 2}s ease-out forwards;
+                    `;
+                    
+                    // Добавляем стиль для анимации
+                    const floatStyle = document.createElement('style');
+                    floatStyle.innerHTML = `
+                        @keyframes floatUp {
+                            0% { transform: translateY(0) rotate(0deg); opacity: 0.9; }
+                            100% { transform: translateY(-100px) rotate(20deg); opacity: 0; }
+                        }
+                    `;
+                    document.head.appendChild(floatStyle);
+                    
+                    document.body.appendChild(heart);
+                    
+                    // Удаляем сердечко после анимации
+                    setTimeout(() => {
+                        heart.remove();
+                        floatStyle.remove();
+                    }, 3000);
+                }, i * 200);
+            }
+        }
+    </script>
+</body>
+</html>
